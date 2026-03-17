@@ -42,13 +42,13 @@ async function startRecording() {
             if (e.data.size > 0) audioChunks.push(e.data);
         };
 
-        // Trigger transcription when recording stops
+       
         mediaRecorder.onstop = sendAudioForTranscription;
         
         mediaRecorder.start();
         isRecording = true;
         
-        // Update UI
+      
         recordBtn.textContent = 'Stop Recording';
         recordBtn.className = 'stop-btn';
         statusDisplay.textContent = 'Recording active...';
@@ -63,18 +63,18 @@ async function startRecording() {
 function stopRecording() {
     mediaRecorder.stop();
     
-    // Stop tracks to release microphone hardware access
+    
     mediaRecorder.stream.getTracks().forEach(track => track.stop());
     
     isRecording = false;
     
-    // Update UI
+    
     recordBtn.textContent = 'Start Recording';
     recordBtn.className = 'start-btn';
     statusDisplay.textContent = 'Processing audio...';
 }
 
-// Requirement 03: Transcribe & Display
+
 async function sendAudioForTranscription() {
     const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
     const formData = new FormData();
