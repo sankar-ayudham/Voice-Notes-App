@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Notes Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 Voice Notes Maker</h1>
+            <div class="wallet">Balance: $<span id="balance">Loading...</span></div>
+        </header>
+        
+        <main>
+            <div class="controls">
+                <button id="recordBtn" class="start-btn">Start Recording</button>
+                <div id="status">Ready</div>
+            </div>
+
+            <div class="transcription-box">
+                <h2>Transcript Notes</h2>
+                <div id="transcriptDisplay">Your transcribed text will appear here...</div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
